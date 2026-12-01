@@ -24,6 +24,7 @@ import {
 
 import { AboutSection, PackagesSection } from '@/components/khuy/about'
 import { StaffSection } from '@/components/khuy/staff'
+import { LookupSection } from '@/components/khuy/lookup'
 import { VoucherSection, fetchLoyalty } from '@/components/khuy/voucher'
 import type { LoyaltyStatus } from '@/components/khuy/voucher'
 import {
@@ -74,6 +75,7 @@ const NAV = [
   { href: '#bang-gia', label: 'Bảng giá' },
   { href: '#uu-dai', label: 'Ưu đãi' },
   { href: '#nhan-vien', label: 'Nhân viên' },
+  { href: '#tra-cuu', label: 'Tra cứu đơn' },
 ]
 
 function Brand({ size = 26 }: { size?: number }) {
@@ -698,6 +700,8 @@ function Home() {
         </section>
 
         <VoucherSection />
+
+        <LookupSection />
 
         <StaffSection />
 

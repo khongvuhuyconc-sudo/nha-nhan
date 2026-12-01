@@ -3201,3 +3201,38 @@ main h2,
   font-weight: 600;
 }
 .order-price .order-total strong { color: var(--green); font-size: 24px; letter-spacing: -.5px; }
+
+/* ---- Tra cứu đơn ---- */
+.lookup-section {
+  max-width: 640px;
+  padding-block: 72px;
+}
+.lookup-lead {
+  margin: 0 0 22px;
+  color: #6f7d63;
+}
+.lookup-form {
+  display: grid;
+  gap: 14px;
+}
+.lookup-form .button {
+  justify-content: center;
+}
+.lookup-error {
+  margin: 14px 0 0;
+  color: #b3392b;
+  font-size: 13px;
+}
+.lookup-result {
+  margin-top: 24px;
+}
+.lookup-result h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lookup-result .small-note {
+  margin: 12px 0 0;
+}
