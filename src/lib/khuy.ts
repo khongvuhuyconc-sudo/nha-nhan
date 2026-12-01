@@ -71,8 +71,6 @@ export function packageFor(hours: number) {
   return PACKAGES.find((p) => p.hours === hours) ?? PACKAGES[1]
 }
 
-export const PRICE_CAP = 425_000
-
 /** Loyalty tiers — based on how many earlier requests share a phone number. */
 export const VOUCHER_TIERS = [
   {
