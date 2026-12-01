@@ -3151,3 +3151,53 @@ main h2,
   letter-spacing: -.025em;
   overflow-wrap: break-word;
 }
+/* ---- Thông tin đơn đặt lịch (sau khi gửi) ---- */
+.order-summary {
+  text-align: left;
+  margin: 18px 0 4px;
+  padding: 16px 18px;
+  border: 1px solid #ccd7bf;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .6);
+}
+.order-summary h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.order-list { margin: 0; }
+.order-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ccd7bf;
+  font-size: 12px;
+}
+.order-list dt { color: #8a967b; flex-shrink: 0; }
+.order-list dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.order-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff3cf;
+  color: #7a5a00;
+  font-size: 11px;
+  font-weight: 600;
+}
+.order-price { margin-top: 10px; }
+.order-price > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: #6f7d63;
+}
+.order-price .order-discount { color: var(--green); }
+.order-price .order-discount span:first-child { display: inline-flex; align-items: center; gap: 5px; }
+.order-price .order-total {
+  align-items: baseline;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #ccd7bf;
+  color: inherit;
+  font-weight: 600;
+}
+.order-price .order-total strong { color: var(--green); font-size: 24px; letter-spacing: -.5px; }
