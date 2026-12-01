@@ -50,7 +50,24 @@ type BookingResult = {
   discountPercent: number
   voucherCode: string | null
 }
-
+type Receipt = {
+  name: string
+  phone: string
+  note: string
+  staffName: string
+  serviceName: string
+  hours: number
+  area: number
+  date: string
+  time: string
+  address: string
+  city: string
+  base: number
+  weekend: number
+  evening: number
+  serviceFee: number
+  createdAt: string
+}
 const NAV = [
   { href: '#gioi-thieu', label: 'Giới thiệu' },
   { href: '#dich-vu', label: 'Dịch vụ' },
@@ -87,6 +104,7 @@ function Home() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<BookingResult | null>(null)
+  const [receipt, setReceipt] = useState<Receipt | null>(null)
   const [contact, setContact] = useState({
     name: '',
     phone: '',
@@ -148,6 +166,7 @@ function Home() {
     const err = validateDraft(draft)
     if (err) return setDraftError(err)
     setResult(null)
+    setReceipt(null)
     setSubmitError('')
     setRequestId(crypto.randomUUID())
     setDialogOpen(true)
@@ -167,6 +186,29 @@ function Home() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Không gửi được yêu cầu. Vui lòng thử lại.')
+            const q = quote(draft, 0)
+      setReceipt({
+        name: contact.name.trim(),
+        phone: contact.phone.trim(),
+        note: contact.note.trim(),
+        staffName: STAFF.find((st) => st.slug === contact.preferredStaff)?.name ?? '',
+        serviceName: serviceName ?? '',
+        hours: draft.hours,
+        area: pkg.area,
+        date: draft.date,
+        time: draft.time,
+        address: draft.address.trim(),
+        city: draft.city.trim(),
+        base: q.base,
+        weekend: q.weekend,
+        evening: q.evening,
+        serviceFee: q.serviceFee,
+        createdAt: new Intl.DateTimeFormat('vi-VN', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          dateStyle: 'short',
+          timeStyle: 'short',
+        }).format(new Date()),
+      })
       setResult(data)
       setContact({ name: '', phone: '', note: '', preferredStaff: '', website: '' })
     } catch (err) {
@@ -744,19 +786,59 @@ function Home() {
               <span>Mã yêu cầu</span>
               <strong>{result.reference}</strong>
             </div>
-            <div className="success-details">
-              <span>{scheduleLabel}</span>
-              <strong>{formatVnd(result.price)}</strong>
-              {result.discountPercent > 0 && (
-                <span className="success-voucher">
-                  <Gift size={14} /> Đã áp dụng {result.voucherCode} — giảm{' '}
-                  {result.discountPercent}%
-                </span>
-              )}
-              <span>
-                {draft.address}, {draft.city}
-              </span>
-            </div>
+                       {receipt && (
+              <div className="order-summary" aria-label="Thông tin đơn đặt lịch">
+                <h3>Thông tin đơn đặt lịch</h3>
+                <dl className="order-list">
+                  <div><dt>Trạng thái</dt><dd><span className="order-status">Chờ xác nhận</span></dd></div>
+                  <div><dt>Thời gian gửi</dt><dd>{receipt.createdAt}</dd></div>
+                  <div><dt>Khách hàng</dt><dd>{receipt.name}</dd></div>
+                  <div><dt>Số điện thoại</dt><dd>{receipt.phone}</dd></div>
+                  <div><dt>Dịch vụ</dt><dd>{receipt.serviceName}</dd></div>
+                  <div>
+                    <dt>Lịch làm việc</dt>
+                    <dd>{receipt.date.split('-').reverse().join('/')} · {receipt.time}</dd>
+                  </div>
+                  <div>
+                    <dt>Thời lượng</dt>
+                    <dd>{receipt.hours} giờ · ≈ {receipt.area} m²</dd>
+                  </div>
+                  <div><dt>Địa chỉ</dt><dd>{receipt.address}, {receipt.city}</dd></div>
+                  <div>
+                    <dt>Nhân viên mong muốn</dt>
+                    <dd>{receipt.staffName || 'Cleanzy sắp xếp'}</dd>
+                  </div>
+                  {receipt.note && (
+                    <div><dt>Ghi chú</dt><dd>{receipt.note}</dd></div>
+                  )}
+                </dl>
+                <div className="order-price">
+                  <div>
+                    <span>Giá cơ bản ({receipt.hours} giờ)</span>
+                    <span>{formatVnd(receipt.base)}</span>
+                  </div>
+                  {receipt.serviceFee > 0 && (
+                    <div><span>Vệ sinh kỹ</span><span>+{formatVnd(receipt.serviceFee)}</span></div>
+                  )}
+                  {receipt.weekend > 0 && (
+                    <div><span>Phụ phí cuối tuần</span><span>+{formatVnd(receipt.weekend)}</span></div>
+                  )}
+                  {receipt.evening > 0 && (
+                    <div><span>Phụ phí từ 17:00</span><span>+{formatVnd(receipt.evening)}</span></div>
+                  )}
+                  {result.discountPercent > 0 && (
+                    <div className="order-discount">
+                      <span><Gift size={13} /> {result.voucherCode} (-{result.discountPercent}%)</span>
+                      <span>-{formatVnd(result.subtotal - result.price)}</span>
+                    </div>
+                  )}
+                  <div className="order-total">
+                    <span>Tổng cộng</span>
+                    <strong>{formatVnd(result.price)}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
             <p className="small-note">Chưa thanh toán · Chưa xác nhận nhân viên</p>
             <button className="button primary" type="button" onClick={() => setDialogOpen(false)}>
               Hoàn tất <Check size={17} />
