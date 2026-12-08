@@ -103,6 +103,7 @@ function Home() {
     service: 'cleaning',
   })
   const [menuOpen, setMenuOpen] = useState(false)
+  const [introVideoError, setIntroVideoError] = useState(false)
   const [draftError, setDraftError] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
   const [sending, setSending] = useState(false)
@@ -328,6 +329,44 @@ function Home() {
               />
               <circle cx="37" cy="38" r="9" fill="#f8faf2" />
             </svg>
+          </div>
+        </section>
+
+        <section
+          className="cleanzy-film-section container"
+          id="video-cleanzy"
+          aria-labelledby="cleanzy-film-title"
+        >
+          <div className="cleanzy-film-heading">
+            <div>
+              <span className="eyebrow">VIDEO GIỚI THIỆU CLEANZY</span>
+              <h2 id="cleanzy-film-title">Một ngôi nhà sạch, thêm thời gian cho bạn.</h2>
+            </div>
+            <p>Khám phá dịch vụ vệ sinh nhà ở theo giờ qua video giới thiệu Cleanzy.</p>
+          </div>
+          <div className="cleanzy-film-frame">
+            {introVideoError ? (
+              <div className="cleanzy-film-fallback" role="status">
+                <img
+                  src="/img/cleanzy-banner-moi.webp"
+                  alt="Không gian sống sạch đẹp cùng Cleanzy"
+                />
+                <p>Video giới thiệu đang được cập nhật.</p>
+              </div>
+            ) : (
+              <video
+                className="cleanzy-film-player"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/img/cleanzy-banner-moi.webp"
+                aria-label="Video giới thiệu dịch vụ vệ sinh nhà ở Cleanzy"
+                onError={() => setIntroVideoError(true)}
+              >
+                <source src="/videos/cleanzy-gioi-thieu.mp4" type="video/mp4" />
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+            )}
           </div>
         </section>
 
