@@ -30,6 +30,7 @@ import type { LoyaltyStatus } from '@/components/khuy/voucher'
 import {
   HOURS,
   SERVICES,
+  basePriceFor,
   STAFF,
   formatVnd,
   packageFor,
@@ -568,7 +569,7 @@ function Home() {
                 Tiếp tục đặt lịch <ArrowRight size={17} />
               </button>
               <p className="quote-note">
-                Giá cơ bản 150.000–250.000đ/ca, chưa tính phụ thu và ưu đãi. Lịch và giá được Cleanzy xác
+                Giá cơ bản 160.000–270.000đ/ca, chưa tính phụ thu và ưu đãi. Lịch và giá được Cleanzy xác
                 nhận trước khi thực hiện.
               </p>
             </aside>
@@ -687,7 +688,7 @@ function Home() {
                   <Clock3 size={17} /> {h} giờ · ≈ {packageFor(h).area} m²
                   {h === 3 && <em>Vừa vặn</em>}
                 </span>
-                <strong>{formatVnd(150_000 + (h - 2) * 50_000)}</strong>
+                <strong>{formatVnd(basePriceFor(h))}</strong>
               </div>
             ))}
             <p>

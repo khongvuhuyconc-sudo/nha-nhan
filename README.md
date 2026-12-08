@@ -12,7 +12,7 @@ Với đội ngũ nhân viên tận tâm, quy trình làm việc rõ ràng và m
 
 - **Giới thiệu dịch vụ** — Cleanzy là ai và cam kết với khách hàng.
 - **Mô tả dịch vụ theo diện tích** — 2 giờ ≈ 55 m², 3 giờ ≈ 85 m², 4 giờ ≈ 105 m², kèm danh sách công việc của từng gói.Nhân viên thực hiện các công việc vệ sinh theo quy trình, chú trọng sự sạch sẽ và gọn gàng trong từng khu vực.
-- **Đặt lịch & báo giá** — giá 250.000–400.000đ/ca, phụ phí cuối tuần / sau 17:00 / vệ sinh kỹ, có trần giá. Yêu cầu được lưu vào cơ sở dữ liệu với mã tham chiếu.
+- **Đặt lịch & báo giá** — giá 160.000đ / 210.000đ / 270.000đ cho các gói 2 / 3 / 4 giờ, phụ phí cuối tuần / sau 17:00 / vệ sinh kỹ, không áp dụng trần giá. Yêu cầu được lưu vào cơ sở dữ liệu với mã tham chiếu.
 - **Voucher khách quen** — tự động theo số điện thoại: giảm 5% từ lần đặt thứ 3, 10% từ lần thứ 6, 15% từ lần thứ 10. Có ô kiểm tra ưu đãi.
 - **Chăm sóc khách hàng** — Khách có thể chấm sao và nhận xét, điểm trung bình được lưu và hiển thị công khai. Khách có thể chọn nhân viên mong muốn khi đặt lịch.Tiếp nhận phản hồi và đánh giá sau mỗi lần sử dụng dịch vụ để từng bước cải thiện chất lượng.
 

@@ -1,6 +1,6 @@
 import { Check, HeartHandshake, Ruler, ShieldCheck, Sparkles, Users } from 'lucide-react'
 
-import { PACKAGES, STAFF, formatVnd } from '@/lib/khuy'
+import { PACKAGES, STAFF, basePriceFor, formatVnd } from '@/lib/khuy'
 
 export function AboutSection() {
   return (
@@ -95,7 +95,7 @@ export function PackagesSection({ onPick }: { onPick: (hours: number) => void })
             <div className="package-foot">
               <span className="cleanzy-price">
                 <small>Giá dịch vụ từ</small>
-                <strong>{formatVnd(150_000 + (p.hours - 2) * 50_000)}</strong>
+                <strong>{formatVnd(basePriceFor(p.hours))}</strong>
               </span>
               <a
                 href="#dat-lich"

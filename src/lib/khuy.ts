@@ -71,6 +71,17 @@ export function packageFor(hours: number) {
   return PACKAGES.find((p) => p.hours === hours) ?? PACKAGES[1]
 }
 
+/** Base price per cleaning session, before optional surcharges and vouchers. */
+export const BASE_PRICES: Record<2 | 3 | 4, number> = {
+  2: 160_000,
+  3: 210_000,
+  4: 270_000,
+}
+
+export function basePriceFor(hours: number) {
+  return BASE_PRICES[hours as 2 | 3 | 4] ?? BASE_PRICES[3]
+}
+
 /** Loyalty tiers — based on how many earlier requests share a phone number. */
 export const VOUCHER_TIERS = [
   {
@@ -155,7 +166,7 @@ export type BookingDraft = {
 }
 
 export function quote(b: BookingDraft, discountPercent = 0) {
-  const base = 150_000 + (b.hours - 2) * 50_000
+  const base = basePriceFor(b.hours)
   const day = new Date(`${b.date}T12:00:00+07:00`).getUTCDay()
   const weekend = day === 0 || day === 6 ? 25_000 : 0
   const evening = Number(b.time.split(':')[0]) >= 17 ? 25_000 : 0
