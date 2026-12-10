@@ -10,33 +10,38 @@ Với đội ngũ nhân viên tận tâm, quy trình làm việc rõ ràng và m
 
 ## Tính năng
 
-- **Giới thiệu dịch vụ** — Cleanzy là ai và cam kết với khách hàng.
-- **Mô tả dịch vụ theo diện tích** — 2 giờ ≈ 55 m², 3 giờ ≈ 85 m², 4 giờ ≈ 105 m², kèm danh sách công việc của từng gói.Nhân viên thực hiện các công việc vệ sinh theo quy trình, chú trọng sự sạch sẽ và gọn gàng trong từng khu vực.
-- **Đặt lịch & báo giá** — giá 160.000đ / 210.000đ / 270.000đ cho các gói 2 / 3 / 4 giờ, phụ phí cuối tuần / sau 17:00 / vệ sinh kỹ, không áp dụng trần giá. Yêu cầu được lưu vào cơ sở dữ liệu với mã tham chiếu.
-- **Voucher khách quen** — tự động theo số điện thoại: giảm 5% từ lần đặt thứ 3, 10% từ lần thứ 6, 15% từ lần thứ 10. Có ô kiểm tra ưu đãi.
-- **Chăm sóc khách hàng** — Khách có thể chấm sao và nhận xét, điểm trung bình được lưu và hiển thị công khai. Khách có thể chọn nhân viên mong muốn khi đặt lịch.Tiếp nhận phản hồi và đánh giá sau mỗi lần sử dụng dịch vụ để từng bước cải thiện chất lượng.
+- **Giới thiệu dịch vụ** — Thông tin dự án và cam kết với khách hàng.
+- **Mô tả dịch vụ theo diện tích** — 2 giờ ≈ 55 m², 3 giờ ≈ 85 m², 4 giờ ≈ 105 m².
+- **Đặt lịch & báo giá** — Giá 160.000đ / 210.000đ / 270.000đ cho các gói 2 / 3 / 4 giờ; phụ phí cuối tuần, sau 17:00 và vệ sinh kỹ. Yêu cầu được lưu vào PostgreSQL với mã tham chiếu.
+- **Voucher khách quen** — Giảm 5% từ lần đặt thứ 3, 10% từ lần thứ 6 và 15% từ lần thứ 10.
+- **Chăm sóc khách hàng** — Khách hàng có thể chấm sao và nhận xét nhân viên.
 
 ## Công nghệ
 
 - TanStack Start (React 19, TanStack Router, Vite)
-- Netlify Database (Postgres) với Drizzle ORM
-- Netlify Image CDN cho ảnh hero
-- lucide-react cho icon, CSS thuần trong `src/site.css`
+- Nitro Vite plugin cho API/server functions trên Vercel
+- PostgreSQL với Drizzle ORM
+- lucide-react và CSS thuần trong `src/site.css`
+
+## Triển khai trên Vercel
+
+1. Import repository này vào Vercel và chọn Framework Preset **TanStack Start**.
+2. Trong Project Settings → Environment Variables, thêm `DATABASE_URL` hoặc `POSTGRES_URL` với connection string của cơ sở dữ liệu PostgreSQL.
+3. Tạo các bảng và index bằng SQL trong `netlify/database/migrations/20261015183043_create_bookings_and_staff_reviews/migration.sql` trên cơ sở dữ liệu mới.
+4. Redeploy sau khi thêm biến môi trường.
+
+Không đặt connection string trong biến có tiền tố `VITE_`, vì biến này có thể bị đưa vào mã frontend.
+
+## Video giới thiệu
+
+Đặt video MP4 tại `public/videos/cleanzy-gioi-thieu.mp4`. Website đã tham chiếu đúng đường dẫn này trong phần video giới thiệu.
 
 ## Chạy trên máy
 
 ```bash
 pnpm install
-netlify dev
+pnpm dev
 ```
-
-`netlify dev` giả lập Netlify Database và Image CDN. Khi thay đổi `db/schema.ts`, tạo migration mới bằng:
-
-```bash
-npx drizzle-kit generate --name <ten_thay_doi>
-```
-
-Migration được Netlify tự áp dụng khi deploy.
 
 ## Hướng phát triển tiếp
 
