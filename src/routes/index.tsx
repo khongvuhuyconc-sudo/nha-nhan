@@ -24,11 +24,13 @@ import {
 
 import { AboutSection, PackagesSection } from '@/components/khuy/about'
 import { StaffSection } from '@/components/khuy/staff'
+import { LookupSection } from '@/components/khuy/lookup'
 import { VoucherSection, fetchLoyalty } from '@/components/khuy/voucher'
 import type { LoyaltyStatus } from '@/components/khuy/voucher'
 import {
   HOURS,
   SERVICES,
+  basePriceFor,
   STAFF,
   formatVnd,
   packageFor,
@@ -50,13 +52,31 @@ type BookingResult = {
   discountPercent: number
   voucherCode: string | null
 }
-
+type Receipt = {
+  name: string
+  phone: string
+  note: string
+  staffName: string
+  serviceName: string
+  hours: number
+  area: number
+  date: string
+  time: string
+  address: string
+  city: string
+  base: number
+  weekend: number
+  evening: number
+  serviceFee: number
+  createdAt: string
+}
 const NAV = [
   { href: '#gioi-thieu', label: 'Giới thiệu' },
   { href: '#dich-vu', label: 'Dịch vụ' },
   { href: '#bang-gia', label: 'Bảng giá' },
   { href: '#uu-dai', label: 'Ưu đãi' },
   { href: '#nhan-vien', label: 'Nhân viên' },
+  { href: '#tra-cuu', label: 'Tra cứu đơn' },
 ]
 
 function Brand({ size = 26 }: { size?: number }) {
@@ -83,10 +103,12 @@ function Home() {
     service: 'cleaning',
   })
   const [menuOpen, setMenuOpen] = useState(false)
+  const [introVideoError, setIntroVideoError] = useState(false)
   const [draftError, setDraftError] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<BookingResult | null>(null)
+  const [receipt, setReceipt] = useState<Receipt | null>(null)
   const [contact, setContact] = useState({
     name: '',
     phone: '',
@@ -148,6 +170,7 @@ function Home() {
     const err = validateDraft(draft)
     if (err) return setDraftError(err)
     setResult(null)
+    setReceipt(null)
     setSubmitError('')
     setRequestId(crypto.randomUUID())
     setDialogOpen(true)
@@ -167,6 +190,29 @@ function Home() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Không gửi được yêu cầu. Vui lòng thử lại.')
+            const q = quote(draft, 0)
+      setReceipt({
+        name: contact.name.trim(),
+        phone: contact.phone.trim(),
+        note: contact.note.trim(),
+        staffName: STAFF.find((st) => st.slug === contact.preferredStaff)?.name ?? '',
+        serviceName: serviceName ?? '',
+        hours: draft.hours,
+        area: pkg.area,
+        date: draft.date,
+        time: draft.time,
+        address: draft.address.trim(),
+        city: draft.city.trim(),
+        base: q.base,
+        weekend: q.weekend,
+        evening: q.evening,
+        serviceFee: q.serviceFee,
+        createdAt: new Intl.DateTimeFormat('vi-VN', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          dateStyle: 'short',
+          timeStyle: 'short',
+        }).format(new Date()),
+      })
       setResult(data)
       setContact({ name: '', phone: '', note: '', preferredStaff: '', website: '' })
     } catch (err) {
@@ -239,9 +285,9 @@ function Home() {
               </span>
             </h1>
             <p>
-              Việc nhà để Cleanzy lo.
+              Cleanzy mang đến dịch vụ vệ sinh nhà cửa theo giờ, tiện lợi và minh bạch.
               <br />
-              Dành thời gian cho những điều bạn yêu.
+              Đặt lịch dễ dàng, biết giá trước khi đặt và tận hưởng không gian sống sạch đẹp.
             </p>
             <a href="#dat-lich" className="button primary hero-button">
               Đặt lịch dọn nhà <ArrowRight size={18} />
@@ -261,28 +307,21 @@ function Home() {
           <div className="hero-visual">
             <div className="hero-image">
               <img
-                src="/.netlify/images?url=/img/clean-home.png&w=1000&fm=webp"
-                srcSet="/.netlify/images?url=/img/clean-home.png&w=600&fm=webp 600w, /.netlify/images?url=/img/clean-home.png&w=1000&fm=webp 1000w"
-                sizes="(max-width: 760px) 92vw, 48vw"
-                width="1000"
-                height="850"
-                alt="Nhân viên Cleanzy chăm sóc phòng khách sáng thoáng, gọn gàng"
+                src="/img/cleanzy-banner-moi.webp"
+                sizes="(max-width: 760px) 100vw, 1100px"
+                width="1802"
+                height="873"
+                alt="Nhân viên Cleanzy vui vẻ giơ ngón cái trong phòng khách sạch sẽ, ảnh minh họa"
+                onError={(event) => {
+                  const image = event.currentTarget
+                  image.onerror = null
+                  image.src =
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85'
+                }}
                 fetchPriority="high"
               />
             </div>
-            <div className="image-label">
-              <span className="status-dot" /> Nhà gọn gàng, lòng nhẹ tênh
-            </div>
-            <div className="floating-note">
-              <span className="note-icon">
-                <Leaf size={23} />
-              </span>
-              <div>
-                <strong>Thêm một chút thảnh thơi.</strong>
-                <span>Bớt một chút việc nhà.</span>
-              </div>
-              <Check size={17} />
-            </div>
+
             <svg className="visual-flower" width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
               <path
                 d="M37 4c6 0 9 17 9 17s15-10 19-5-7 19-7 19 18 2 16 9-20 7-20 7 8 17 1 21-19-10-19-10-11 14-17 10 1-22 1-22S2 52 0 44s18-9 18-9S7 20 12 16s17 6 17 6S30 4 37 4Z"
@@ -290,6 +329,44 @@ function Home() {
               />
               <circle cx="37" cy="38" r="9" fill="#f8faf2" />
             </svg>
+          </div>
+        </section>
+
+        <section
+          className="cleanzy-film-section container"
+          id="video-cleanzy"
+          aria-labelledby="cleanzy-film-title"
+        >
+          <div className="cleanzy-film-heading">
+            <div>
+              <span className="eyebrow">VIDEO GIỚI THIỆU CLEANZY</span>
+              <h2 id="cleanzy-film-title">Một ngôi nhà sạch, thêm thời gian cho bạn.</h2>
+            </div>
+            <p>Khám phá dịch vụ vệ sinh nhà ở theo giờ qua video giới thiệu Cleanzy.</p>
+          </div>
+          <div className="cleanzy-film-frame">
+            {introVideoError ? (
+              <div className="cleanzy-film-fallback" role="status">
+                <img
+                  src="/img/cleanzy-banner-moi.webp"
+                  alt="Không gian sống sạch đẹp cùng Cleanzy"
+                />
+                <p>Video giới thiệu đang được cập nhật.</p>
+              </div>
+            ) : (
+              <video
+                className="cleanzy-film-player"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/img/cleanzy-banner-moi.webp"
+                aria-label="Video giới thiệu dịch vụ vệ sinh nhà ở Cleanzy"
+                onError={() => setIntroVideoError(true)}
+              >
+                <source src="/videos/cleanzy-gioi-thieu.mp4" type="video/mp4" />
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+            )}
           </div>
         </section>
 
@@ -308,6 +385,22 @@ function Home() {
             </span>
           </div>
           <div className="booking-card">
+            <div className="cleanzy-booking-progress" aria-label="Các bước đặt lịch">
+              <div className="cleanzy-progress-step">
+                <span>1</span>
+                <strong>Chọn dịch vụ</strong>
+              </div>
+              <div className="cleanzy-progress-line" aria-hidden="true" />
+              <div className="cleanzy-progress-step">
+                <span>2</span>
+                <strong>Địa chỉ</strong>
+              </div>
+              <div className="cleanzy-progress-line" aria-hidden="true" />
+              <div className="cleanzy-progress-step">
+                <span>3</span>
+                <strong>Chọn lịch</strong>
+              </div>
+            </div>
             <form
               className="booking-form"
               onSubmit={(e) => {
@@ -494,12 +587,6 @@ function Home() {
                   <span>Phụ phí từ 17:00</span>
                   <strong>{price.evening ? `+${formatVnd(price.evening)}` : '0đ'}</strong>
                 </div>
-                {price.cap > 0 && (
-                  <div className="price-cap">
-                    <span>Điều chỉnh trần giá</span>
-                    <strong>−{formatVnd(price.cap)}</strong>
-                  </div>
-                )}
                 {price.voucher > 0 && (
                   <div className="price-cap">
                     <span>
@@ -521,7 +608,7 @@ function Home() {
                 Tiếp tục đặt lịch <ArrowRight size={17} />
               </button>
               <p className="quote-note">
-                Bảng giá 250.000–400.000đ/ca trước ưu đãi. Lịch và giá được Cleanzy xác
+                Giá cơ bản 160.000–270.000đ/ca, chưa tính phụ thu và ưu đãi. Lịch và giá được Cleanzy xác
                 nhận trước khi thực hiện.
               </p>
             </aside>
@@ -534,6 +621,39 @@ function Home() {
               Xem cách tính giá <ArrowUpRight size={14} />
             </a>
           </div>
+        </section>
+
+        <section className="japandi-gallery-section container" id="khong-gian-song" aria-labelledby="japandi-gallery-title">
+          <div className="japandi-gallery-heading">
+            <div>
+              <span className="eyebrow">KHÔNG GIAN SỐNG CÙNG CLEANZY</span>
+              <h2 id="japandi-gallery-title">Nhà sạch tinh tươm.<br />Thêm thời gian cho bạn.</h2>
+            </div>
+            <p>Từ phòng khách đến phòng ngủ, Cleanzy giúp bạn chăm chút tổ ấm để mỗi ngày trở về nhà đều nhẹ nhàng hơn.</p>
+          </div>
+          <div className="japandi-gallery-grid">
+              <figure className="japandi-gallery-item is-featured">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Phòng khách sáng thoáng theo phong cách Japandi" loading="lazy" decoding="async" />
+                <figcaption><span>Góc thư giãn</span><strong>Phòng khách sáng thoáng</strong></figcaption>
+              </figure>
+              <figure className="japandi-gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Gỗ sồi và sắc kem theo phong cách Japandi" loading="lazy" decoding="async" />
+                <figcaption><span>Góc ấm áp</span><strong>Gỗ sồi và sắc kem</strong></figcaption>
+              </figure>
+              <figure className="japandi-gallery-item">
+                <img src="/img/khach-hang-hai-long.webp" alt="Hình ảnh minh họa khách hàng hài lòng khi sử dụng dịch vụ dọn nhà" loading="lazy" decoding="async" width="800" height="520" />
+                <figcaption><span>Trải nghiệm dịch vụ</span><strong>Niềm vui khi nhà sạch</strong></figcaption>
+              </figure>
+              <figure className="japandi-gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Bếp gọn gàng theo phong cách Japandi" loading="lazy" decoding="async" />
+                <figcaption><span>Nếp sống ngăn nắp</span><strong>Bếp gọn gàng</strong></figcaption>
+              </figure>
+              <figure className="japandi-gallery-item">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Phòng ngủ thư thái theo phong cách Japandi" loading="lazy" decoding="async" />
+                <figcaption><span>Nghỉ ngơi</span><strong>Phòng ngủ thư thái</strong></figcaption>
+              </figure>
+          </div>
+          <p className="japandi-gallery-disclaimer">Hình ảnh minh họa không gian sống và trải nghiệm dịch vụ; không phải hình ảnh khách hàng hoặc công trình thực tế của Cleanzy.</p>
         </section>
 
         <section className="how-section container" id="cach-hoat-dong">
@@ -593,7 +713,7 @@ function Home() {
               Mỗi ca dành cho một nhân viên.
             </p>
             <span className="pricing-badge">
-              <CircleCheck size={16} /> Tổng tiền không quá 400.000đ/ca
+              <CircleCheck size={16} /> Tổng tiền tự cập nhật theo lựa chọn
             </span>
           </div>
           <div className="price-table">
@@ -607,7 +727,7 @@ function Home() {
                   <Clock3 size={17} /> {h} giờ · ≈ {packageFor(h).area} m²
                   {h === 3 && <em>Vừa vặn</em>}
                 </span>
-                <strong>{formatVnd(250_000 + (h - 2) * 50_000)}</strong>
+                <strong>{formatVnd(basePriceFor(h))}</strong>
               </div>
             ))}
             <p>
@@ -615,12 +735,13 @@ function Home() {
               <br />
               Vệ sinh kỹ: +25.000đ · Không phụ phí theo địa chỉ.
               <br />
-              Tổng phụ phí được điều chỉnh để giá không vượt 400.000đ.
             </p>
           </div>
         </section>
 
         <VoucherSection />
+
+        <LookupSection />
 
         <StaffSection />
 
@@ -709,19 +830,59 @@ function Home() {
               <span>Mã yêu cầu</span>
               <strong>{result.reference}</strong>
             </div>
-            <div className="success-details">
-              <span>{scheduleLabel}</span>
-              <strong>{formatVnd(result.price)}</strong>
-              {result.discountPercent > 0 && (
-                <span className="success-voucher">
-                  <Gift size={14} /> Đã áp dụng {result.voucherCode} — giảm{' '}
-                  {result.discountPercent}%
-                </span>
-              )}
-              <span>
-                {draft.address}, {draft.city}
-              </span>
-            </div>
+                       {receipt && (
+              <div className="order-summary" aria-label="Thông tin đơn đặt lịch">
+                <h3>Thông tin đơn đặt lịch</h3>
+                <dl className="order-list">
+                  <div><dt>Trạng thái</dt><dd><span className="order-status">Chờ xác nhận</span></dd></div>
+                  <div><dt>Thời gian gửi</dt><dd>{receipt.createdAt}</dd></div>
+                  <div><dt>Khách hàng</dt><dd>{receipt.name}</dd></div>
+                  <div><dt>Số điện thoại</dt><dd>{receipt.phone}</dd></div>
+                  <div><dt>Dịch vụ</dt><dd>{receipt.serviceName}</dd></div>
+                  <div>
+                    <dt>Lịch làm việc</dt>
+                    <dd>{receipt.date.split('-').reverse().join('/')} · {receipt.time}</dd>
+                  </div>
+                  <div>
+                    <dt>Thời lượng</dt>
+                    <dd>{receipt.hours} giờ · ≈ {receipt.area} m²</dd>
+                  </div>
+                  <div><dt>Địa chỉ</dt><dd>{receipt.address}, {receipt.city}</dd></div>
+                  <div>
+                    <dt>Nhân viên mong muốn</dt>
+                    <dd>{receipt.staffName || 'Cleanzy sắp xếp'}</dd>
+                  </div>
+                  {receipt.note && (
+                    <div><dt>Ghi chú</dt><dd>{receipt.note}</dd></div>
+                  )}
+                </dl>
+                <div className="order-price">
+                  <div>
+                    <span>Giá cơ bản ({receipt.hours} giờ)</span>
+                    <span>{formatVnd(receipt.base)}</span>
+                  </div>
+                  {receipt.serviceFee > 0 && (
+                    <div><span>Vệ sinh kỹ</span><span>+{formatVnd(receipt.serviceFee)}</span></div>
+                  )}
+                  {receipt.weekend > 0 && (
+                    <div><span>Phụ phí cuối tuần</span><span>+{formatVnd(receipt.weekend)}</span></div>
+                  )}
+                  {receipt.evening > 0 && (
+                    <div><span>Phụ phí từ 17:00</span><span>+{formatVnd(receipt.evening)}</span></div>
+                  )}
+                  {result.discountPercent > 0 && (
+                    <div className="order-discount">
+                      <span><Gift size={13} /> {result.voucherCode} (-{result.discountPercent}%)</span>
+                      <span>-{formatVnd(result.subtotal - result.price)}</span>
+                    </div>
+                  )}
+                  <div className="order-total">
+                    <span>Tổng cộng</span>
+                    <strong>{formatVnd(result.price)}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
             <p className="small-note">Chưa thanh toán · Chưa xác nhận nhân viên</p>
             <button className="button primary" type="button" onClick={() => setDialogOpen(false)}>
               Hoàn tất <Check size={17} />

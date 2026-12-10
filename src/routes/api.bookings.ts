@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { count, eq } from 'drizzle-orm'
 import { z } from 'zod'
 
-import { db } from '../../db/index'
+import { db, isDatabaseConfigured } from '../../db/index'
 import { bookings } from '../../db/schema'
 import { phoneKey, quote, staffBySlug, validateDraft, voucherFor } from '@/lib/khuy'
 
@@ -44,7 +44,6 @@ export const Route = createFileRoute('/api/bookings')({
             { status: 400 },
           )
         const data = parsed.data
-        // Honeypot field: bots fill it, people never see it.
         if (data.website) return Response.json({ error: 'Không gửi được yêu cầu.' }, { status: 400 })
 
         const draftError = validateDraft(data)
@@ -57,46 +56,61 @@ export const Route = createFileRoute('/api/bookings')({
             { status: 400 },
           )
 
+        if (!isDatabaseConfigured)
+          return Response.json(
+            { error: 'Hệ thống đặt lịch chưa được kết nối cơ sở dữ liệu. Vui lòng thử lại sau.' },
+            { status: 503 },
+          )
+
         const staff = data.preferredStaff ? staffBySlug(data.preferredStaff) : undefined
 
-        // Retries reuse the same id, so a slow network never creates duplicates.
-        const [existing] = await db.select().from(bookings).where(eq(bookings.id, data.id))
-        if (existing) return Response.json(toResult(existing))
+        try {
+          // Retries reuse the same id, so a slow network never creates duplicates.
+          const [existing] = await db.select().from(bookings).where(eq(bookings.id, data.id))
+          if (existing) return Response.json(toResult(existing))
 
-        const [{ value: previous }] = await db
-          .select({ value: count() })
-          .from(bookings)
-          .where(eq(bookings.phoneKey, key))
-        const voucher = voucherFor(previous)
-        const price = quote(data, voucher?.percent ?? 0)
+          const [{ value: previous }] = await db
+            .select({ value: count() })
+            .from(bookings)
+            .where(eq(bookings.phoneKey, key))
+          const voucher = voucherFor(previous)
+          const price = quote(data, voucher?.percent ?? 0)
 
-        const [row] = await db
-          .insert(bookings)
-          .values({
-            id: data.id,
-            reference: makeReference(),
-            service: data.service,
-            city: data.city,
-            address: data.address,
-            date: data.date,
-            time: data.time,
-            hours: data.hours,
-            name: data.name,
-            phone: data.phone,
-            phoneKey: key,
-            note: data.note,
-            preferredStaff: staff?.slug ?? null,
-            subtotal: price.subtotal,
-            discountPercent: voucher?.percent ?? 0,
-            voucherCode: voucher?.code ?? null,
-            price: price.total,
-          })
-          .onConflictDoNothing()
-          .returning()
+          const [row] = await db
+            .insert(bookings)
+            .values({
+              id: data.id,
+              reference: makeReference(),
+              service: data.service,
+              city: data.city,
+              address: data.address,
+              date: data.date,
+              time: data.time,
+              hours: data.hours,
+              name: data.name,
+              phone: data.phone,
+              phoneKey: key,
+              note: data.note,
+              preferredStaff: staff?.slug ?? null,
+              subtotal: price.subtotal,
+              discountPercent: voucher?.percent ?? 0,
+              voucherCode: voucher?.code ?? null,
+              price: price.total,
+            })
+            .onConflictDoNothing()
+            .returning()
 
-        const saved =
-          row ?? (await db.select().from(bookings).where(eq(bookings.id, data.id)))[0]
-        return Response.json(toResult(saved), { status: 201 })
+          const saved =
+            row ?? (await db.select().from(bookings).where(eq(bookings.id, data.id)))[0]
+          if (!saved) throw new Error('Booking insert did not return a row')
+          return Response.json(toResult(saved), { status: 201 })
+        } catch (error) {
+          console.error('[api/bookings] Failed to save booking:', error)
+          return Response.json(
+            { error: 'Chưa thể lưu lịch đặt. Hệ thống đang gặp sự cố cơ sở dữ liệu; vui lòng thử lại sau.' },
+            { status: 503 },
+          )
+        }
       },
     },
   },

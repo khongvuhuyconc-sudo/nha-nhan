@@ -13,8 +13,7 @@ export const SERVICES = [
   {
     id: 'deep',
     name: 'Vệ sinh kỹ',
-    description: 'Chăm chút những góc cần làm sạch sâu',
-    extra: 25_000,
+    description: 'Làm sạch chuyên sâu các khu vực bám bẩn, góc khuất và bề mặt cần vệ sinh kỹ.',
   },
   {
     id: 'kitchen',
@@ -72,7 +71,16 @@ export function packageFor(hours: number) {
   return PACKAGES.find((p) => p.hours === hours) ?? PACKAGES[1]
 }
 
-export const PRICE_CAP = 400_000
+/** Base price per cleaning session, before optional surcharges and vouchers. */
+export const BASE_PRICES: Record<2 | 3 | 4, number> = {
+  2: 160_000,
+  3: 210_000,
+  4: 270_000,
+}
+
+export function basePriceFor(hours: number) {
+  return BASE_PRICES[hours as 2 | 3 | 4] ?? BASE_PRICES[3]
+}
 
 /** Loyalty tiers — based on how many earlier requests share a phone number. */
 export const VOUCHER_TIERS = [
@@ -115,11 +123,11 @@ export const STAFF = [
   { slug: 'khong-vu-huy', name: 'Khổng Vũ Huy', role: 'Trưởng nhóm vệ sinh kỹ', years: 4 },
   { slug: 'le-dinh-anh-huy', name: 'Lê Đình Anh Huy', role: 'Chuyên viên dọn nhà phố', years: 3 },
   { slug: 'do-thi-thanh-huyen', name: 'Đỗ Thị Thanh Huyền', role: 'Chuyên viên phụ trách dọn bếp', years: 5 },
-  { slug: 'le-thi-thu-huyen', name: 'Lê Thị Thu Huyền', role: 'Chuyên viên ọn dẹp căn hộ', years: 2 },
+  { slug: 'le-thi-thu-huyen', name: 'Lê Thị Thu Huyền', role: 'Chuyên viên dọn dẹp căn hộ', years: 2 },
   { slug: 'ninh-thi-huyen', name: 'Ninh Thị Huyền', role: 'Chuyên viên Sắp xếp & gấp đồ', years: 3 },
   { slug: 'bui-thuy-linh', name: 'Bùi Thùy Linh', role: 'Chuyên viên vệ sinh phòng tắm', years: 2 },
   { slug: 'duong-thi-khanh-linh', name: 'Dương Thị Khánh Linh', role: 'Chuyên viên dọn dẹp căn hộ', years: 1 },
-  { slug: 'nguyen-binh-minh-an', name: 'Nguyễn Bình Minh An', role: 'Chuyên vệ sinh kính và ban công', years: 3 },
+  { slug: 'nguyen-binh-minh-an', name: 'Nguyễn Bình Minh An', role: 'Chuyên vệ sinh kính và các loại cửa kính', years: 3 },
   { slug: 'truong-hoang-giang', name: 'Trương Hoàng Giang', role: 'Chuyên vệ sinh sofa, thảm và nệm', years: 5 },
   { slug: 'ngo-thi-bao-huong', name: 'Ngô Thị Bảo Hương', role: 'Chuyên vệ sinh sau xây dựng', years: 6 },
 ] as const
@@ -158,14 +166,17 @@ export type BookingDraft = {
 }
 
 export function quote(b: BookingDraft, discountPercent = 0) {
-  const base = 250_000 + (b.hours - 2) * 50_000
+  const base = basePriceFor(b.hours)
   const day = new Date(`${b.date}T12:00:00+07:00`).getUTCDay()
   const weekend = day === 0 || day === 6 ? 25_000 : 0
   const evening = Number(b.time.split(':')[0]) >= 17 ? 25_000 : 0
-  const serviceFee = SERVICES.find((s) => s.id === b.service)?.extra ?? 0
+  const serviceFee =
+    b.service === 'deep'
+      ? 25_000
+      : (SERVICES.find((s) => s.id === b.service)?.extra ?? 0)
   const raw = base + weekend + evening + serviceFee
-  const cap = Math.max(0, raw - PRICE_CAP)
-  const subtotal = raw - cap
+  const cap = 0
+  const subtotal = raw
   const voucher = Math.round((subtotal * discountPercent) / 100 / 1000) * 1000
   return {
     base,

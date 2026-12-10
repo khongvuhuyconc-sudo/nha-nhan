@@ -2065,3 +2065,1247 @@ h2 {
   flex-wrap: wrap;
   row-gap: 8px;
 }
+
+/* =========================================
+   CLEANZY - GIAO DIEN XANH LA / KEM
+   UI upgrade - giu nguyen logic website
+========================================= */
+
+:root {
+  --ink: #253D31;
+  --green: #204F3B;
+  --green-dark: #173E2D;
+  --muted: #718076;
+  --cream: #F8F6EE;
+  --line: #E2E8DC;
+  --sage: #E6EFDB;
+  --lime: #D7E8B8;
+  --gold: #D7B978;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+::selection {
+  background: #D7E8B8;
+  color: #173E2D;
+}
+
+/* 1. Thanh menu */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 246, 238, 0.96);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(32, 79, 59, 0.04);
+}
+
+.brand {
+  color: var(--green);
+}
+
+.navigation a {
+  transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+  color: #4F8760;
+}
+
+.header-cta {
+  border-radius: 999px;
+  border-color: var(--green);
+  color: var(--green);
+  transition: 0.2s ease;
+}
+
+.header-cta:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+/* 2. Khu vuc banner */
+
+.hero {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.hero h1 {
+  color: var(--green-dark);
+  letter-spacing: -0.045em;
+}
+
+.hero-copy > p {
+  color: #607166;
+  line-height: 1.85;
+}
+
+.hero-image {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(32, 79, 59, 0.14);
+}
+
+.hero-image img {
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.025);
+}
+
+/* 3. Nut bam */
+
+.button.primary,
+.quote-submit {
+  background: var(--green);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(32, 79, 59, 0.12);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              background 0.2s ease;
+}
+
+.button.primary:hover:not(:disabled),
+.quote-submit:hover:not(:disabled) {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(32, 79, 59, 0.2);
+}
+
+/* 4. Tieu de cac khu vuc */
+
+.section-heading h2,
+.about-copy h2,
+.voucher-copy h2 {
+  color: var(--green-dark);
+}
+
+.eyebrow {
+  color: #547C5E;
+  font-weight: 700;
+}
+
+/* 5. The gioi thieu */
+
+.about-value {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.about-value:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(32, 79, 59, 0.08);
+}
+
+/* 6. Cac goi dich vu */
+
+.package-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(32, 79, 59, 0.04);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(32, 79, 59, 0.12);
+}
+
+.package-card.featured {
+  border: 2px solid var(--green);
+  background: #FBFDF8;
+}
+
+.package-head strong,
+.package-foot strong {
+  color: var(--green-dark);
+}
+
+/* 7. Form dat lich */
+
+.booking-card {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(32, 79, 59, 0.08);
+}
+
+.service-option {
+  border-radius: 14px;
+  transition: 0.2s ease;
+}
+
+.service-option:hover {
+  border-color: #A5BEA3;
+}
+
+.service-option.selected {
+  border-color: var(--green);
+  background: #EFF6E8;
+}
+
+.duration-options button {
+  border-radius: 12px;
+}
+
+.duration-options button.active {
+  background: var(--green);
+  color: #fff;
+}
+
+.quote-panel {
+  border-radius: 20px;
+}
+
+/* 8. Uu dai voucher */
+
+.voucher-ticket {
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(32, 79, 59, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.voucher-ticket:hover {
+  transform: translateY(-3px);
+}
+
+/* 9. Nhan vien */
+
+.staff-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(32, 79, 59, 0.04);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.staff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(32, 79, 59, 0.1);
+}
+
+.staff-card h3 {
+  color: var(--green-dark);
+}
+
+.staff-avatar {
+  border: 2px solid #E2ECDD;
+}
+
+/* 10. Danh gia khach hang */
+
+.review-item {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+/* 11. Chan trang */
+
+.site-footer {
+  background: #E8EFE3;
+  border-top: 1px solid #D9E3D3;
+}
+
+/* 12. Dien thoai */
+
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 32px;
+    padding-bottom: 36px;
+  }
+
+  .hero-image {
+    border-radius: 20px;
+  }
+
+  .package-card,
+  .staff-card {
+    border-radius: 16px;
+  }
+
+  .booking-card {
+    border-radius: 18px;
+  }
+
+  .button {
+    min-height: 44px;
+  }
+}
+
+/* Ho tro nguoi dung han che chuyen dong */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image img,
+  .package-card,
+  .staff-card,
+  .voucher-ticket,
+  .about-value,
+  .button.primary {
+    transition: none;
+  }
+
+  .hero-image:hover img,
+  .package-card:hover,
+  .staff-card:hover,
+  .voucher-ticket:hover,
+  .about-value:hover,
+  .button.primary:hover {
+    transform: none;
+  }
+}
+
+
+/* Cleanzy: premium sage/cream UI enhancements */
+:root {
+  --ink: #253d31;
+  --green: #204f3b;
+  --green-dark: #173e2d;
+  --muted: #718076;
+  --cream: #f8f6ee;
+  --line: #e2e8dc;
+  --sage: #e6efdb;
+  --lime: #d7e8b8;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 246, 238, .97);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 20px rgba(32, 79, 59, .04);
+}
+.hero { padding-top: 65px; padding-bottom: 65px; }
+.hero h1 { color: var(--green-dark); letter-spacing: -.045em; }
+.hero-copy > p { color: #607166; line-height: 1.85; }
+.hero-image { border-radius: 28px; overflow: hidden; box-shadow: 0 24px 55px rgba(32, 79, 59, .14); }
+.hero-image img { transition: transform .3s ease; }
+.hero-image:hover img { transform: scale(1.025); }
+.hero-button { border-radius: 999px; }
+.package-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(32, 79, 59, .05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.package-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(32, 79, 59, .12); }
+.package-card.featured { border: 2px solid var(--green); background: #fbfdf8; }
+.cleanzy-price { display: flex; flex-direction: column; gap: 5px; }
+.cleanzy-price small { color: #738176; font-size: 12px; }
+.cleanzy-price strong { color: var(--green-dark); font-size: 22px; font-weight: 800; }
+.booking-card { border-radius: 24px; box-shadow: 0 18px 45px rgba(32, 79, 59, .08); }
+.cleanzy-booking-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background: #f0f6ea;
+  border-bottom: 1px solid var(--line);
+}
+.cleanzy-progress-step { display: flex; align-items: center; gap: 9px; color: var(--green); }
+.cleanzy-progress-step span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+}
+.cleanzy-progress-step strong { font-size: 13px; font-weight: 600; }
+.cleanzy-progress-line { width: 35px; height: 2px; background: #b5cbae; }
+.quote-total strong { font-size: clamp(28px, 3vw, 38px); }
+.review-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cleanzy-review-card {
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid #e2ebdd;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(32, 79, 59, .06);
+}
+.cleanzy-review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cleanzy-review-rating { font-size: 12px; font-weight: 700; color: var(--green); }
+.cleanzy-review-card blockquote { margin: 18px 0; color: #405448; line-height: 1.8; overflow-wrap: anywhere; }
+.cleanzy-review-card figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.cleanzy-review-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green);
+  font-weight: 700;
+}
+.cleanzy-review-author { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 100px; }
+.cleanzy-review-author small, .cleanzy-review-card time { font-size: 11px; color: #7b897e; }
+.cleanzy-review-card time { margin-left: auto; }
+@media (max-width: 900px) {
+  .review-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 35px; padding-bottom: 40px; }
+  .cleanzy-booking-progress { gap: 7px; padding: 18px 10px; }
+  .cleanzy-progress-step { flex-direction: column; gap: 5px; text-align: center; }
+  .cleanzy-progress-step span { width: 28px; height: 28px; }
+  .cleanzy-progress-step strong { font-size: 10px; }
+  .cleanzy-progress-line { width: 12px; }
+  .review-items { grid-template-columns: 1fr; }
+  .cleanzy-review-card { padding: 18px; }
+  .package-card { border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image img, .package-card { transition: none; }
+  .hero-image:hover img, .package-card:hover { transform: none; }
+}
+
+
+/* =========================================================
+   CLEANZY JAPANDI 2026
+   Light oak, warm ivory, muted olive, quiet editorial UI.
+   Presentation-only layer: booking, pricing and APIs unchanged.
+   ========================================================= */
+:root {
+  --ink: #39372f;
+  --green: #526650;
+  --green-dark: #3d5140;
+  --muted: #77776e;
+  --cream: #f8f5ef;
+  --line: #e7dfd2;
+  --sage: #eeeae0;
+  --lime: #d7d6bc;
+  --gold: #c5a47a;
+  --jp-wood: #c4a785;
+  --jp-paper: #fffcf7;
+  --jp-shadow: 0 16px 44px rgba(71, 57, 40, .07);
+  color: var(--ink);
+  background: var(--cream);
+}
+body {
+  color: var(--ink);
+  background: var(--cream);
+  background-image: radial-gradient(circle at 92% 3%, rgba(199, 173, 138, .10), transparent 27%);
+}
+::selection { background: #e5d6c1; color: #39372f; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #8a745c;
+  outline-offset: 3px;
+}
+.site-header {
+  background: rgba(248, 245, 239, .96);
+  border-bottom: 1px solid #e7dfd2;
+  box-shadow: 0 5px 24px rgba(71, 57, 40, .035);
+  backdrop-filter: blur(14px);
+}
+.brand { color: var(--green-dark); }
+.navigation a { color: #625f56; }
+.navigation a:hover { color: var(--green-dark); }
+.header-cta {
+  border: 1px solid #a8a18f;
+  color: var(--green-dark);
+  background: transparent;
+  border-radius: 4px;
+}
+.header-cta:hover { background: var(--green-dark); border-color: var(--green-dark); color: white; }
+.hero { gap: clamp(28px, 5vw, 80px); padding-block: 76px 85px; }
+.hero-copy { position: relative; }
+.hero h1 {
+  color: #3f493e;
+  font-weight: 550;
+  letter-spacing: -.055em;
+  line-height: 1.16;
+}
+.hero h1 > span:first-child { color: #8c826f; }
+.hero-sparkle { color: #c2a27b; }
+.hero-copy > p { color: #6e6b62; line-height: 1.95; max-width: 470px; }
+.eyebrow { color: #8c7962; letter-spacing: .18em; font-weight: 700; }
+.tiny-star { color: #8b806b; background: #efe9dd; }
+.hero-benefits { color: #77746a; gap: 18px; }
+.hero-benefits svg { color: #74816c; }
+.hero-image {
+  background: #eae2d6;
+  border-radius: 5px 90px 5px 5px;
+  box-shadow: 20px 20px 0 #e8dfd1, 0 28px 60px rgba(69, 56, 40, .12);
+}
+.hero-image img { filter: saturate(.88) contrast(.98); }
+.image-label {
+  background: rgba(255, 252, 247, .92);
+  border: 1px solid #e9dfd1;
+  border-radius: 3px;
+  color: #575447;
+}
+.floating-note {
+  background: var(--jp-paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: var(--jp-shadow);
+}
+.note-icon { background: #eee9df; color: var(--green-dark); }
+.visual-flower { opacity: .6; }
+.button { border-radius: 5px; letter-spacing: .015em; }
+.button.primary, .quote-submit, .hero-button {
+  border-radius: 5px;
+  background: var(--green-dark);
+  color: #fffdf8;
+  box-shadow: 0 8px 22px rgba(61, 81, 64, .13);
+}
+.button.primary:hover:not(:disabled), .quote-submit:hover:not(:disabled) {
+  background: #2f4033;
+  box-shadow: 0 12px 24px rgba(61, 81, 64, .17);
+}
+.button.ghost { border-radius: 5px; }
+.section-heading { margin-bottom: 30px; }
+.section-heading h2, .about-copy h2, .voucher-copy h2, h2 {
+  color: #45483f;
+  letter-spacing: -.035em;
+  font-weight: 550;
+}
+.heading-note { color: #837c6d; }
+.about-section, .packages-section, .booking-section, .how-section,
+.pricing-section, .faq-section, .staff-section, .voucher-section {
+  scroll-margin-top: 110px;
+}
+.about-value, .package-card, .staff-card, .review-item, .cleanzy-review-card {
+  background: var(--jp-paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 8px 25px rgba(71, 57, 40, .035);
+}
+.about-value:hover, .package-card:hover, .staff-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--jp-shadow);
+}
+.about-value .how-icon { color: var(--green-dark); }
+.package-card { position: relative; }
+.package-card.featured {
+  border: 1.5px solid #998a74;
+  background: #f4f0e8;
+  box-shadow: 0 14px 36px rgba(71, 57, 40, .08);
+}
+.package-flag {
+  background: #6a715c;
+  color: #fffdf7;
+  border-radius: 3px;
+}
+.package-head strong, .package-foot strong, .cleanzy-price strong {
+  color: var(--green-dark);
+}
+.cleanzy-price small { color: #817b70; }
+.packages-note { color: #756e63; }
+.booking-card {
+  background: var(--jp-paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--jp-shadow);
+}
+.booking-form { background: #fffcf7; }
+.cleanzy-booking-progress {
+  background: #eee9df;
+  border-bottom: 1px solid #e0d7ca;
+}
+.cleanzy-progress-step { color: #575d4f; }
+.cleanzy-progress-step span { background: #64735e; color: #fff; }
+.cleanzy-progress-line { background: #c7bca9; }
+.service-option, .duration-options button {
+  border-radius: 5px;
+  background: #fffdfa;
+}
+.service-option:hover { border-color: #aa9a80; }
+.service-option.selected { border-color: #7b886f; background: #edf0e7; }
+.duration-options button.active { background: #526650; color: #fff; }
+.booking-form input, .booking-form select, .booking-form textarea {
+  border-radius: 4px;
+}
+.quote-panel {
+  border-radius: 0;
+  background: #f0ebe2;
+}
+.quote-total strong { color: var(--green-dark); }
+.quote-top, .quote-lines, .quote-note { color: #6c665b; }
+.quote-assurance { color: #53674f; }
+.voucher-ticket {
+  background: #fffaf2;
+  border: 1px solid #e1d4bf;
+  border-radius: 6px;
+  box-shadow: 0 8px 25px rgba(71, 57, 40, .045);
+}
+.voucher-ticket:hover { transform: translateY(-2px); }
+.staff-card h3 { color: #45483f; }
+.staff-avatar {
+  background: #e9e3d8;
+  color: #5c6657;
+  border: 1px solid #d6c8b5;
+}
+.staff-role, .staff-rating { color: #716c60; }
+.review-item, .cleanzy-review-card { border-radius: 6px; }
+.cleanzy-review-card blockquote { color: #514f47; }
+.cleanzy-review-avatar { background: #e8e2d7; color: #55624f; }
+.cleanzy-review-rating { color: #586b51; }
+.site-footer {
+  background: #e9e1d5;
+  border-top: 1px solid #d8c9b7;
+}
+.site-footer a:hover { color: #41553e; }
+@media (max-width: 900px) {
+  .hero { gap: 32px; }
+}
+@media (max-width: 760px) {
+  .site-header { backdrop-filter: none; }
+  .hero { padding-block: 38px 45px; }
+  .hero h1 { letter-spacing: -.04em; }
+  .hero-image {
+    border-radius: 4px 48px 4px 4px;
+    box-shadow: 9px 9px 0 #e8dfd1;
+  }
+  .about-value, .package-card, .staff-card, .review-item,
+  .cleanzy-review-card, .booking-card, .voucher-ticket { border-radius: 6px; }
+  .cleanzy-booking-progress { gap: 8px; }
+  .cleanzy-progress-step strong { line-height: 1.35; }
+  .button, .header-cta { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-value, .package-card, .staff-card, .voucher-ticket,
+  .hero-image img, .button { transition: none; }
+  .about-value:hover, .package-card:hover, .staff-card:hover,
+  .voucher-ticket:hover, .hero-image:hover img { transform: none; }
+}
+
+
+/* Japandi editorial inspiration gallery */
+.japandi-gallery-section { padding-block: 20px 80px; }
+.japandi-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 26px; }
+.japandi-gallery-heading h2 { color: #45483f; font-size: clamp(27px, 3vw, 39px); font-weight: 550; letter-spacing: -.04em; line-height: 1.35; }
+.japandi-gallery-heading > p { color: #77736a; max-width: 390px; font-size: 13px; line-height: 1.9; }
+.japandi-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.japandi-gallery-item { margin: 0; position: relative; overflow: hidden; min-height: 245px; border-radius: 5px; background: #e8dfd2; isolation: isolate; }
+.japandi-gallery-item.is-featured { grid-column: span 2; min-height: 310px; }
+.japandi-gallery-item img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .4s ease; filter: saturate(.78); }
+.japandi-gallery-item:hover img { transform: scale(1.045); }
+.japandi-gallery-item::after { content: ''; position: absolute; inset: 38% 0 0; background: linear-gradient(transparent, rgba(32, 31, 27, .62)); z-index: 0; }
+.japandi-gallery-item figcaption { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 23px; display: flex; flex-direction: column; gap: 5px; color: #fffdf7; z-index: 1; }
+.japandi-gallery-item figcaption span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.japandi-gallery-item figcaption strong { font-size: 17px; font-weight: 600; }
+.japandi-gallery-disclaimer { color: #8a857b; font-size: 11px; line-height: 1.6; margin-top: 14px; }
+@media (max-width: 760px) {
+  .japandi-gallery-section { padding-block: 18px 48px; }
+  .japandi-gallery-heading { display: block; }
+  .japandi-gallery-heading > p { margin-top: 12px; }
+  .japandi-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .japandi-gallery-item, .japandi-gallery-item.is-featured { min-height: 205px; }
+  .japandi-gallery-item.is-featured { grid-column: span 2; min-height: 255px; }
+  .japandi-gallery-item figcaption { padding: 13px; }
+  .japandi-gallery-item figcaption strong { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .japandi-gallery-item img { transition: none; }
+  .japandi-gallery-item:hover img { transform: none; }
+}
+
+
+/* Cleanzy editorial redesign: reference-inspired Japanese timber studio */
+:root {
+  --ink: #47372e;
+  --green: #5c5948;
+  --green-dark: #3e3028;
+  --muted: #857b70;
+  --cream: #f7f3ec;
+  --line: #dcd3c6;
+  --sage: #f0e9de;
+  --lime: #e2d5c4;
+  --gold: #b77d58;
+  --jp-paper: #fdf9f2;
+  --jp-wood: #a87653;
+  --jp-shadow: 0 12px 30px rgba(62, 48, 40, .05);
+}
+body { background: var(--cream); color: var(--ink); }
+.container { width: min(1140px, calc(100% - 80px)); }
+.site-header { background: rgba(247, 243, 236, .97); border-color: #dcd3c6; box-shadow: none; }
+.header-inner { height: 78px; }
+.brand { color: #45342b; }
+.navigation a { color: #6b5d51; font-size: 11px; }
+.header-cta, .button.primary, .quote-submit, .hero-button {
+  background: #44352c;
+  border: 1px solid #44352c;
+  color: #fffaf2;
+  box-shadow: none;
+  border-radius: 2px;
+}
+.header-cta:hover, .button.primary:hover:not(:disabled), .quote-submit:hover:not(:disabled) { background: #6b4b37; border-color: #6b4b37; box-shadow: none; }
+.eyebrow { color: #aa7855; letter-spacing: .24em; font-size: 10px; font-weight: 600; }
+.tiny-star { background: transparent; color: #ae815e; width: 18px; height: 18px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr);
+  column-gap: 45px;
+  align-items: center;
+}
+.hero-copy .eyebrow { grid-column: 1/-1; margin-bottom: 12px; }
+.hero h1 {
+  grid-column: 1;
+  margin: 0;
+  max-width: 760px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(48px, 5.7vw, 78px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  color: #50392e;
+}
+.hero h1 > span:first-child { color: #a66d4e; font-style: italic; }
+.hero-sparkle { display: none; }
+.hero-copy > p {
+  grid-column: 2;
+  grid-row: 2;
+  color: #75695f;
+  font-size: 13px;
+  line-height: 1.85;
+  margin: 0 0 14px;
+}
+.hero-button { grid-column: 2; width: max-content; min-height: 40px; padding: 10px 18px; font-size: 11px; }
+.hero-benefits { grid-column: 1/-1; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 11px; color: #766b60; }
+.hero-benefits svg { color: #a27959; }
+.hero-visual { grid-column: 1/-1; padding-bottom: 0; }
+.hero-image {
+  height: clamp(360px, 43vw, 560px);
+  border-radius: 0;
+  box-shadow: none;
+  background: #cdbda7;
+}
+.hero-image img { filter: saturate(.82) sepia(.09); object-position: center 53%; }
+.hero-image:hover img { transform: scale(1.015); }
+.image-label { border-radius: 0; background: rgba(253, 249, 242, .94); color: #59473a; }
+.floating-note { left: 18px; right: auto; bottom: 18px; border-radius: 0; padding: 12px 17px; }
+.visual-flower { display: none; }
+.section-heading h2, .about-copy h2, .voucher-copy h2,
+.japandi-gallery-heading h2, .how-intro h2, .pricing-copy h2,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  color: #573d30;
+}
+.section-heading h2 { font-size: clamp(29px, 3vw, 42px); line-height: 1.25; }
+.about-section, .packages-section, .booking-section, .how-section,
+.pricing-section, .faq-section, .staff-section, .voucher-section,
+.japandi-gallery-section { padding-top: 68px; padding-bottom: 68px; }
+.about-section, .packages-section, .how-section, .pricing-section,
+.staff-section, .japandi-gallery-section { border-bottom: 1px solid var(--line); }
+.about-value, .package-card, .staff-card, .review-item, .cleanzy-review-card {
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.about-value { border-left: 1px solid var(--line); padding: 15px 24px; }
+.about-value:hover, .package-card:hover, .staff-card:hover { box-shadow: none; transform: none; }
+.package-grid { gap: 18px; }
+.package-card { border: 1px solid var(--line); padding: 24px; }
+.package-card.featured { border: 1px solid #b8a18c; background: #f0e8dd; box-shadow: none; }
+.package-flag { border-radius: 0; background: #654b3c; }
+.package-head strong, .package-foot strong, .cleanzy-price strong { color: #624331; }
+.package-name { color: #9b704f; }
+.japandi-gallery-heading h2 { font-size: clamp(33px, 4vw, 50px); }
+.japandi-gallery-item, .japandi-gallery-item.is-featured { border-radius: 0; }
+.japandi-gallery-item img { filter: saturate(.68) sepia(.08); }
+.japandi-gallery-item figcaption { background: linear-gradient(transparent, rgba(42, 32, 25, .25)); }
+.booking-card { border-radius: 0; box-shadow: none; background: #fcf8f1; }
+.booking-form { background: #fcf8f1; }
+.cleanzy-booking-progress { background: #eae0d3; }
+.cleanzy-progress-step span { background: #644c3d; }
+.cleanzy-progress-line { background: #c9b6a3; }
+.service-option, .duration-options button { border-radius: 0; }
+.service-option.selected { background: #efe5d8; border-color: #9f8269; }
+.duration-options button.active { background: #594336; }
+.quote-panel { background: #eae0d3; }
+.quote-total strong { color: #513b2d; }
+.voucher-ticket { background: #f2e9dd; border-radius: 0; border-color: #d6c6b3; }
+.staff-card { border-top: 1px solid var(--line); padding-top: 22px; }
+.staff-card h3 { color: #594334; }
+.staff-avatar { background: #e5d5c2; border-color: #c9b69e; color: #674b38; }
+.review-item, .cleanzy-review-card { border: 1px solid var(--line); padding: 22px; background: #faf5ed; }
+.cleanzy-review-avatar { background: #e8d8c5; color: #644b39; }
+.cleanzy-review-rating { color: #8c6346; }
+.site-footer { background: #403027; color: #f4e9db; border-top: 0; }
+.site-footer a { color: #f4e9db; }
+.site-footer a:hover { color: #dfb891; }
+@media (max-width: 900px) {
+  .container { width: calc(100% - 48px); }
+  .hero-copy { grid-template-columns: 1.2fr 1fr; gap: 14px 25px; }
+  .hero h1 { font-size: clamp(44px, 6vw, 64px); }
+}
+@media (max-width: 760px) {
+  .container { width: calc(100% - 32px); }
+  .header-inner { height: 65px; }
+  .hero { padding-top: 32px; padding-bottom: 35px; gap: 22px; }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero-copy .eyebrow { margin: 0; }
+  .hero h1 { font-size: clamp(45px, 10vw, 65px); }
+  .hero-copy > p { margin: 0; font-size: 13px; }
+  .hero-benefits { margin-top: 3px; padding-top: 12px; }
+  .hero-image { height: 320px; border-radius: 0; box-shadow: none; }
+  .floating-note { left: 8px; right: 8px; bottom: 8px; }
+  .about-section, .packages-section, .booking-section, .how-section,
+  .pricing-section, .faq-section, .staff-section, .voucher-section,
+  .japandi-gallery-section { padding-top: 42px; padding-bottom: 42px; }
+  .about-value { border-left: 0; border-top: 1px solid var(--line); padding: 18px 4px; }
+  .package-card { padding: 22px; }
+  .japandi-gallery-item, .japandi-gallery-item.is-featured { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image img { transition: none; }
+  .hero-image:hover img { transform: none; }
+}
+
+
+/* Cleanzy wood-and-cream palette + prominent staff avatar icons */
+:root {
+  --ink: #49362C;
+  --green: #7A8067;
+  --green-dark: #49362C;
+  --muted: #827469;
+  --cream: #F7F3EC;
+  --line: #D8C3A5;
+  --sage: #F0E8DB;
+  --lime: #E5D9C8;
+  --gold: #A67C5B;
+  --jp-paper: #FFFCF7;
+  --jp-wood: #A67C5B;
+}
+body { background: #F7F3EC; color: #49362C; }
+.site-header { background: rgba(247,243,236,.97); border-color: #D8C3A5; }
+.brand, .navigation a:hover { color: #49362C; }
+.eyebrow, .package-name, .hero h1 > span:first-child { color: #A67C5B; }
+.hero h1, .section-heading h2, .about-copy h2, .voucher-copy h2, .japandi-gallery-heading h2 { color: #49362C; }
+.header-cta, .button.primary, .quote-submit, .hero-button { background: #49362C; border-color: #49362C; color: #FFFCF7; }
+.header-cta:hover, .button.primary:hover:not(:disabled), .quote-submit:hover:not(:disabled) { background: #604637; border-color: #604637; }
+.package-card.featured { background: #F0E8DB; border-color: #A67C5B; }
+.package-flag { background: #7A8067; }
+.cleanzy-booking-progress, .quote-panel { background: #F0E8DB; }
+.cleanzy-progress-step span { background: #7A8067; }
+.service-option.selected { background: #F0E8DB; border-color: #7A8067; }
+.duration-options button.active { background: #49362C; color: #fff; }
+.voucher-ticket { background: #F0E8DB; border-color: #D8C3A5; }
+.site-footer { background: #49362C; color: #F7F3EC; }
+.site-footer a { color: #F7F3EC; }
+.site-footer a:hover { color: #D8C3A5; }
+/* High-contrast avatar initials: warm oak, olive, clay, cocoa */
+.staff-card .staff-avatar {
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255,255,255,.88);
+  box-shadow: 0 0 0 2px #D8C3A5, 0 5px 14px rgba(73,54,44,.13);
+  background: #A67C5B;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.staff-card .staff-avatar.tone-1 { background: #647451; color: #fff; }
+.staff-card .staff-avatar.tone-2 { background: #B66C4F; color: #fff; }
+.staff-card .staff-avatar.tone-3 { background: #665047; color: #fff; }
+.staff-card h3 { color: #49362C; }
+.stars .on { color: #C38A31; }
+.cleanzy-review-avatar { background: #7A8067; color: #fff; font-weight: 800; }
+.cleanzy-review-rating { color: #7A8067; }
+@media (max-width: 760px) {
+  .staff-card .staff-avatar { width: 56px; height: 56px; font-size: 17px; }
+}
+
+
+/* One distinct, Japandi-compatible color for each staff avatar (10 cards) */
+.staff-grid .staff-card:nth-child(1) .staff-avatar { background: #A67C5B; }
+.staff-grid .staff-card:nth-child(2) .staff-avatar { background: #657C61; }
+.staff-grid .staff-card:nth-child(3) .staff-avatar { background: #B77555; }
+.staff-grid .staff-card:nth-child(4) .staff-avatar { background: #71647D; }
+.staff-grid .staff-card:nth-child(5) .staff-avatar { background: #9B7850; }
+.staff-grid .staff-card:nth-child(6) .staff-avatar { background: #527C79; }
+.staff-grid .staff-card:nth-child(7) .staff-avatar { background: #A65F69; }
+.staff-grid .staff-card:nth-child(8) .staff-avatar { background: #727C4C; }
+.staff-grid .staff-card:nth-child(9) .staff-avatar { background: #6A7191; }
+.staff-grid .staff-card:nth-child(10) .staff-avatar { background: #8D655E; }
+.staff-grid .staff-card .staff-avatar { color: #fff; }
+
+
+/* SECTION-BY-SECTION JAPANDI COLOR RHYTHM — palette-led, no logic changes */
+:root {
+  --cleanzy-brown: #49362C;
+  --cleanzy-oak: #A67C5B;
+  --cleanzy-sand: #D8C3A5;
+  --cleanzy-ivory: #F7F3EC;
+  --cleanzy-olive: #7A8067;
+}
+/* Intro: warm ivory */
+.hero { background: #F7F3EC; }
+/* About: subtle wood tint */
+.about-section {
+  background: #F1E9DC;
+  padding-inline: clamp(16px, 3vw, 36px);
+  border-top: 1px solid #D8C3A5;
+}
+/* Packages: light ivory with individually differentiated featured card */
+.packages-section {
+  background: #FFFCF7;
+  padding-inline: clamp(16px, 3vw, 36px);
+}
+.packages-section .package-card { background: #F7F3EC; border-color: #D8C3A5; }
+.packages-section .package-card.featured { background: #EDE2D2; border-color: #A67C5B; }
+/* Inspiration photos: muted sand frame */
+.japandi-gallery-section {
+  background: #EDE4D7;
+  padding-inline: clamp(16px, 3vw, 36px);
+}
+/* Booking: distinguish the entire booking block using a sand backdrop */
+.booking-section {
+  background: #E7D7C3;
+  padding-inline: clamp(16px, 3vw, 36px);
+  border-top: 1px solid #D1B99B;
+  border-bottom: 1px solid #D1B99B;
+}
+.booking-section .booking-card { background: #FFFCF7; border: 1px solid #CDB79C; }
+.booking-section .booking-form { background: #FFFCF7; }
+.booking-section .cleanzy-booking-progress { background: #F2E7D8; }
+.booking-section .quote-panel { background: #EDE1D1; }
+.booking-section .button.primary { background: #49362C; color: #fff; }
+/* Steps / service explanations: soft ivory */
+.how-section { background: #F7F3EC; }
+.pricing-section { background: #F3EDE4; padding-inline: clamp(16px, 3vw, 36px); }
+/* Voucher: olive-inflected neutral, distinct from booking */
+.voucher-section {
+  background: #E8EBDD;
+  padding-inline: clamp(16px, 3vw, 36px);
+  border-top: 1px solid #CAD0BD;
+}
+.voucher-section .voucher-ticket { background: #F8F7F0; border-color: #B9BEA9; }
+/* Staff: cream background; reviews use olive-tinted cards */
+.staff-section {
+  background: #F4F0E7;
+  padding-inline: clamp(16px, 3vw, 36px);
+}
+.staff-section .staff-card { background: #FDFBF6; border-color: #D8C3A5; }
+.staff-section .review-list {
+  margin-top: 42px;
+  padding: 26px;
+  background: #E7E9DC;
+  border: 1px solid #C9CEBA;
+}
+.staff-section .review-list-head h3 { color: #49362C; }
+.staff-section .review-item,
+.staff-section .cleanzy-review-card {
+  background: #F9FAF4;
+  border: 1px solid #BFC7B2;
+}
+.staff-section .cleanzy-review-rating { color: #566448; }
+.staff-section .cleanzy-review-avatar { background: #7A8067; color: #fff; }
+/* FAQ: pale sand to separate it from staff feedback */
+.faq-section {
+  background: #EFE5D8;
+  padding-inline: clamp(16px, 3vw, 36px);
+  border-top: 1px solid #D8C3A5;
+}
+.site-footer { background: #49362C; color: #F7F3EC; }
+@media (max-width: 760px) {
+  .about-section, .packages-section, .japandi-gallery-section,
+  .booking-section, .pricing-section, .voucher-section,
+  .staff-section, .faq-section { padding-inline: 14px; }
+  .staff-section .review-list { padding: 14px; margin-top: 28px; }
+}
+
+
+/* Professional cleaning task photo cards — Japandi */
+.cleanzy-task-section { margin-top: 52px; padding-top: 42px; border-top: 1px solid #D8C3A5; }
+.cleanzy-task-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.cleanzy-task-heading h3 { margin: 9px 0 0; font: 400 clamp(27px, 3vw, 39px)/1.2 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; color: #49362C; }
+.cleanzy-task-heading > p { max-width: 350px; font-size: 13px; line-height: 1.8; color: #786D61; }
+.cleanzy-task-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.cleanzy-task-card { overflow: hidden; border: 1px solid #D8C3A5; background: #F7F3EC; }
+.cleanzy-task-photo { position: relative; overflow: hidden; aspect-ratio: 1.55; background: #D8C3A5; }
+.cleanzy-task-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .35s ease; }
+.cleanzy-task-card:hover .cleanzy-task-photo img { transform: scale(1.035); }
+.cleanzy-task-number { position: absolute; left: 12px; top: 12px; padding: 5px 8px; background: rgba(247,243,236,.94); color: #49362C; font-size: 11px; letter-spacing: .1em; }
+.cleanzy-task-info { padding: 20px; }
+.cleanzy-task-info h4 { margin: 0 0 8px; font-size: 16px; font-weight: 650; color: #49362C; }
+.cleanzy-task-info p { margin: 0; font-size: 12px; line-height: 1.8; color: #76695E; }
+.cleanzy-task-caption { margin: 16px 0 0; font-size: 11px; line-height: 1.7; color: #81766A; }
+@media (max-width: 900px) { .cleanzy-task-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) {
+  .cleanzy-task-section { margin-top: 35px; padding-top: 30px; }
+  .cleanzy-task-heading { display: block; }
+  .cleanzy-task-heading > p { margin-top: 12px; }
+  .cleanzy-task-grid { gap: 12px; }
+  .cleanzy-task-info { padding: 12px; }
+  .cleanzy-task-info h4 { font-size: 13px; }
+  .cleanzy-task-info p { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .cleanzy-task-photo img { transition: none; } .cleanzy-task-card:hover .cleanzy-task-photo img { transform: none; } }
+
+
+/* Cleanzy typography & hero QA — Vietnamese first, premium Japandi */
+:root {
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html { text-rendering: optimizeLegibility; }
+body { font-family: var(--font-body); font-size: 14px; line-height: 1.65; }
+button, input, select, textarea { font-family: var(--font-body); }
+.hero h1, main h2, .about-copy h2, .voucher-copy h2,
+.cleanzy-task-heading h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: -.035em;
+}
+.hero h1 { line-height: 1.16; letter-spacing: -.045em; }
+.main-title, .section-heading h2, .cleanzy-task-heading h3 { line-height: 1.35; }
+.eyebrow { font-size: 11px; letter-spacing: .16em; line-height: 1.65; }
+.navigation a { font-size: 12px; line-height: 1.6; }
+.header-cta, .button, .hero-button, .quote-submit { font-size: 12px; font-weight: 650; line-height: 1.45; }
+.hero-copy > p { font-size: 14px; line-height: 1.9; }
+.hero-benefits { font-size: 11.5px; }
+.heading-note, .packages-note, .package-fits,
+.cleanzy-task-heading > p { font-size: 12.5px; line-height: 1.85; }
+.package-card ul li { font-size: 12.5px; line-height: 1.65; }
+.cleanzy-task-info h4 { font-size: 15px; }
+.cleanzy-task-info p { font-size: 12.5px; line-height: 1.8; }
+.staff-role, .staff-rating, .cleanzy-review-author small,
+.cleanzy-review-card time { font-size: 11.5px; }
+.review-item blockquote, .cleanzy-review-card blockquote { font-size: 12.5px; line-height: 1.85; }
+.japandi-gallery-heading > p { font-size: 13px; line-height: 1.85; }
+.japandi-gallery-item figcaption strong { font-size: 15px; }
+.cleanzy-task-caption, .japandi-gallery-disclaimer { font-size: 11.5px; line-height: 1.8; }
+/* New banner includes its own callouts: do not display duplicate HTML labels */
+.hero-image {
+  height: auto;
+  aspect-ratio: 1802 / 873;
+  background: #D8C3A5;
+}
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: none;
+}
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(39px, 9vw, 58px); }
+  .hero-image { height: clamp(230px, 67vw, 365px); aspect-ratio: auto; }
+  .hero-image img { object-position: 62% center; }
+  .navigation a { font-size: 12px; }
+  .cleanzy-task-info h4 { font-size: 13.5px; }
+  .cleanzy-task-info p { font-size: 12px; }
+  .cleanzy-progress-step strong { font-size: 11px; }
+}
+
+
+/* Vietnamese diacritics fix: use one complete Vietnamese-capable font in headings */
+.hero h1,
+main h2,
+.about-copy h2,
+.voucher-copy h2,
+.cleanzy-task-heading h3 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  letter-spacing: -.025em;
+  line-height: 1.38;
+  font-weight: 600;
+}
+.hero h1 {
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.04em;
+}
+.booking-section .section-heading h2 {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(29px, 3.3vw, 40px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+}
+/* ---- Thông tin đơn đặt lịch (sau khi gửi) ---- */
+.order-summary {
+  text-align: left;
+  margin: 18px 0 4px;
+  padding: 16px 18px;
+  border: 1px solid #ccd7bf;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .6);
+}
+.order-summary h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.order-list { margin: 0; }
+.order-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ccd7bf;
+  font-size: 12px;
+}
+.order-list dt { color: #8a967b; flex-shrink: 0; }
+.order-list dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+.order-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff3cf;
+  color: #7a5a00;
+  font-size: 11px;
+  font-weight: 600;
+}
+.order-price { margin-top: 10px; }
+.order-price > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: #6f7d63;
+}
+.order-price .order-discount { color: var(--green); }
+.order-price .order-discount span:first-child { display: inline-flex; align-items: center; gap: 5px; }
+.order-price .order-total {
+  align-items: baseline;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #ccd7bf;
+  color: inherit;
+  font-weight: 600;
+}
+.order-price .order-total strong { color: var(--green); font-size: 24px; letter-spacing: -.5px; }
+
+/* ---- Tra cứu đơn ---- */
+.lookup-section {
+  max-width: 640px;
+  padding-block: 72px;
+}
+.lookup-lead {
+  margin: 0 0 22px;
+  color: #6f7d63;
+}
+.lookup-form {
+  display: grid;
+  gap: 14px;
+}
+.lookup-form .button {
+  justify-content: center;
+}
+.lookup-error {
+  margin: 14px 0 0;
+  color: #b3392b;
+  font-size: 13px;
+}
+.lookup-result {
+  margin-top: 24px;
+}
+.lookup-result h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lookup-result .small-note {
+  margin: 12px 0 0;
+}
+
+
+/* Cleanzy introduction film — responsive 16:9 video */
+.cleanzy-film-section {
+  padding-block: clamp(40px, 5.5vw, 76px);
+}
+.cleanzy-film-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.cleanzy-film-heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(27px, 3.2vw, 42px);
+  line-height: 1.35;
+  color: #49362c;
+}
+.cleanzy-film-heading > p {
+  max-width: 330px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #786d61;
+}
+.cleanzy-film-frame {
+  overflow: hidden;
+  border: 1px solid #d8c3a5;
+  border-radius: 18px;
+  background: #1e1c1b;
+  box-shadow: 0 16px 44px rgba(73, 54, 44, 0.11);
+}
+.cleanzy-film-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #1e1c1b;
+}
+.cleanzy-film-fallback {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #49362c;
+  text-align: center;
+}
+.cleanzy-film-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.cleanzy-film-fallback p {
+  position: relative;
+  z-index: 1;
+  margin: 16px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(30, 28, 27, 0.75);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .cleanzy-film-section { padding-block: 36px; }
+  .cleanzy-film-heading { display: block; margin-bottom: 16px; }
+  .cleanzy-film-heading > p { max-width: none; margin-top: 10px; }
+  .cleanzy-film-frame { border-radius: 12px; }
+}
