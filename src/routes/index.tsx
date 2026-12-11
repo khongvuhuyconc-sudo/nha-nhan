@@ -304,32 +304,6 @@ function Home() {
               </span>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="hero-image">
-              <img
-                src="/img/cleanzy-banner-moi.webp"
-                sizes="(max-width: 760px) 100vw, 1100px"
-                width="1802"
-                height="873"
-                alt="Nhân viên Cleanzy vui vẻ giơ ngón cái trong phòng khách sạch sẽ, ảnh minh họa"
-                onError={(event) => {
-                  const image = event.currentTarget
-                  image.onerror = null
-                  image.src =
-                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85'
-                }}
-                fetchPriority="high"
-              />
-            </div>
-
-            <svg className="visual-flower" width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
-              <path
-                d="M37 4c6 0 9 17 9 17s15-10 19-5-7 19-7 19 18 2 16 9-20 7-20 7 8 17 1 21-19-10-19-10-11 14-17 10 1-22 1-22S2 52 0 44s18-9 18-9S7 20 12 16s17 6 17 6S30 4 37 4Z"
-                fill="#d6e3ae"
-              />
-              <circle cx="37" cy="38" r="9" fill="#f8faf2" />
-            </svg>
-          </div>
         </section>
 
         <section
@@ -347,10 +321,6 @@ function Home() {
           <div className="cleanzy-film-frame">
             {introVideoError ? (
               <div className="cleanzy-film-fallback" role="status">
-                <img
-                  src="/img/cleanzy-banner-moi.webp"
-                  alt="Không gian sống sạch đẹp cùng Cleanzy"
-                />
                 <p>Video giới thiệu đang được cập nhật.</p>
               </div>
             ) : (
@@ -359,7 +329,6 @@ function Home() {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/img/cleanzy-banner-moi.webp"
                 aria-label="Video giới thiệu dịch vụ vệ sinh nhà ở Cleanzy"
                 onError={() => setIntroVideoError(true)}
               >
