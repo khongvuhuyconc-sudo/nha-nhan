@@ -26,9 +26,8 @@ Với đội ngũ nhân viên tận tâm, quy trình làm việc rõ ràng và m
 ## Triển khai trên Vercel
 
 1. Import repository này vào Vercel và chọn Framework Preset **TanStack Start**.
-2. Trong Project Settings → Environment Variables, thêm `DATABASE_URL` hoặc `POSTGRES_URL` với connection string của cơ sở dữ liệu PostgreSQL.
-3. Tạo các bảng và index bằng SQL trong `netlify/database/migrations/20261015183043_create_bookings_and_staff_reviews/migration.sql` trên cơ sở dữ liệu mới.
-4. Redeploy sau khi thêm biến môi trường.
+2. Tạo PostgreSQL database trên Supabase.
+3. Làm theo hướng dẫn [Kết nối Supabase](./SUPABASE_SETUP.md) để tạo bảng, cấu hình `DATABASE_URL` trên Vercel và kiểm tra chức năng đặt lịch.
 
 Không đặt connection string trong biến có tiền tố `VITE_`, vì biến này có thể bị đưa vào mã frontend.
 
