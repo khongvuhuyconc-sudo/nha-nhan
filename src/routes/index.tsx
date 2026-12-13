@@ -327,9 +327,9 @@ function Home() {
             )}
           </div>
             <div className="hero-benefits">
-              <span>Biết giá trước khi đặt</span>
-              <span>Từ 55 m² mỗi ca 2 giờ</span>
-              <span>Voucher cho khách quen trên web</span>
+              <span><Wallet size={15} aria-hidden="true" /> Biết giá trước khi đặt</span>
+              <span><House size={15} aria-hidden="true" /> Từ 55 m² mỗi ca 2 giờ</span>
+              <span><Gift size={15} aria-hidden="true" /> Voucher cho khách quen trên web</span>
             </div>
         </section>
 
