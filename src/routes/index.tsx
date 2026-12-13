@@ -7,7 +7,6 @@ import {
   Check,
   CheckCheck,
   ChevronDown,
-  CircleCheck,
   Clock3,
   Gift,
   House,
@@ -292,17 +291,6 @@ function Home() {
             <a href="#dat-lich" className="button primary hero-button">
               Đặt lịch dọn nhà <ArrowRight size={18} />
             </a>
-            <div className="hero-benefits">
-              <span>
-                <CircleCheck size={16} /> Biết giá trước khi đặt
-              </span>
-              <span>
-                <CircleCheck size={16} /> Từ 55 m² mỗi ca 2 giờ
-              </span>
-              <span>
-                <CircleCheck size={16} /> Voucher cho khách quen
-              </span>
-            </div>
           </div>
         </section>
 
@@ -337,6 +325,11 @@ function Home() {
               </video>
             )}
           </div>
+            <div className="hero-benefits">
+              <span>Biết giá trước khi đặt</span>
+              <span>Từ 55 m² mỗi ca 2 giờ</span>
+              <span>Voucher cho khách quen trên web</span>
+            </div>
         </section>
 
         <AboutSection />
